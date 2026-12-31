@@ -1,0 +1,315 @@
+:root {
+  color-scheme: light dark;
+
+  --bg: #f4f6fb;
+  --bg-accent-a: #dbe7ff;
+  --bg-accent-b: #f7e4ff;
+  --surface: #ffffff;
+  --surface-muted: #f6f8fc;
+  --border: #dfe5f0;
+  --text: #182033;
+  --text-muted: #5a657a;
+  --accent: #3b5bfd;
+  --accent-contrast: #ffffff;
+  --success: #0f7b4a;
+  --success-bg: #e5f7ee;
+  --success-border: #a9e2c5;
+  --error: #b42318;
+  --error-bg: #fdecea;
+  --error-border: #f4b7b1;
+  --progress: #9a6700;
+  --progress-bg: #fff6db;
+  --progress-border: #f2d58a;
+  --shadow: 0 18px 50px rgba(24, 32, 51, 0.1);
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d111a;
+    --bg-accent-a: #142242;
+    --bg-accent-b: #2a1740;
+    --surface: #161c28;
+    --surface-muted: #1d2534;
+    --border: #2a3448;
+    --text: #edf1fa;
+    --text-muted: #a3aec4;
+    --accent: #7f9bff;
+    --accent-contrast: #0b1020;
+    --success: #5ee0a2;
+    --success-bg: #10291f;
+    --success-border: #21634a;
+    --error: #ff9b92;
+    --error-bg: #2e1716;
+    --error-border: #6e2e2a;
+    --progress: #ffd166;
+    --progress-bg: #2c2412;
+    --progress-border: #66501c;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1100px 520px at 8% -10%, var(--bg-accent-a), transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, var(--bg-accent-b), transparent 58%),
+    var(--bg);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  width: min(100% - 32px, 680px);
+  margin: 0 auto;
+  padding: clamp(32px, 7vw, 72px) 0 56px;
+}
+
+.page__header {
+  text-align: center;
+  margin-bottom: clamp(20px, 4vw, 32px);
+}
+
+.page__title {
+  margin: 0 0 10px;
+  font-size: clamp(1.75rem, 4.5vw, 2.4rem);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.page__subtitle {
+  margin: 0 auto;
+  max-width: 34em;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(20px, 4vw, 32px);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.card__heading,
+.status-panel__heading {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.widget-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.config-error {
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--error-border);
+  background: var(--error-bg);
+  color: var(--error);
+  font-size: 0.95rem;
+  text-align: center;
+  word-break: break-word;
+}
+
+.status-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.status-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-panel__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex: none;
+}
+
+.status-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.status-panel__text {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.status-panel__detail {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  word-break: break-word;
+}
+
+.status-panel[data-state="progress"] {
+  background: var(--progress-bg);
+  border-color: var(--progress-border);
+}
+
+.status-panel[data-state="progress"] .status-panel__dot {
+  background: var(--progress);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.status-panel[data-state="progress"] .status-panel__text,
+.status-panel[data-state="progress"] .status-panel__detail {
+  color: var(--progress);
+}
+
+.status-panel[data-state="verifying"] {
+  background: var(--progress-bg);
+  border-color: var(--progress-border);
+}
+
+.status-panel[data-state="verifying"] .status-panel__dot {
+  background: var(--progress);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.status-panel[data-state="verifying"] .status-panel__text,
+.status-panel[data-state="verifying"] .status-panel__detail {
+  color: var(--progress);
+}
+
+.status-panel[data-state="success"] {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.status-panel[data-state="success"] .status-panel__dot {
+  background: var(--success);
+}
+
+.status-panel[data-state="success"] .status-panel__text {
+  color: var(--success);
+}
+
+.status-panel[data-state="error"] {
+  background: var(--error-bg);
+  border-color: var(--error-border);
+}
+
+.status-panel[data-state="error"] .status-panel__dot {
+  background: var(--error);
+}
+
+.status-panel[data-state="error"] .status-panel__text {
+  color: var(--error);
+}
+
+.button {
+  align-self: center;
+  min-width: 140px;
+  padding: 11px 24px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    width: min(100% - 24px, 680px);
+    padding-top: 28px;
+  }
+
+  .card {
+    border-radius: 16px;
+    gap: 16px;
+  }
+
+  .button {
+    width: 100%;
+  }
+}
